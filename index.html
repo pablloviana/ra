@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebAR - Paranauá</title>
+    <!-- A-Frame and MindAR for Image Tracking -->
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+    <!-- UI Overlay (HTML Interface over AR) -->
+    <div id="ui-container" class="hidden">
+        <div class="buttons-container">
+            <!-- WhatsApp -->
+            <a href="https://wa.me/5594981318452" target="_blank" class="glass-btn">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <!-- Portfolio -->
+            <a href="https://www.google.com" target="_blank" class="glass-btn">
+                <i class="fas fa-eye"></i>
+            </a>
+            <!-- Save Contact (vCard) -->
+            <button id="vcard-btn" class="glass-btn">
+                <i class="fas fa-address-card"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- AR Scene -->
+    <a-scene mindar-image="imageTargetSrc: ./assets/targets.mind;" color-space="sRGB"
+        renderer="colorManagement: true, physicallyCorrectLights" vr-mode-ui="enabled: false"
+        device-orientation-permission-ui="enabled: false">
+
+        <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+        <a-entity mindar-image-target="targetIndex: 0" id="target">
+            <!-- 3D Elements that slide from center pop-out -->
+            <a-entity id="elements-container" position="0 0 0.1" scale="0 0 0"
+                animation="property: scale; to: 1 1 1; dur: 1000; easing: easeOutElastic; startEvents: targetFound">
+
+                <!-- Pen & Color Wheel Logo -->
+                <a-entity rotation="0 0 0"
+                    animation="property: rotation; to: 0 360 0; loop: true; dur: 8000; easing: linear">
+                    <!-- Soft Gold Color Wheel -->
+                    <a-torus radius="0.5" radius-tubular="0.04" color="#D4AF37"
+                        material="metalness: 0.8; roughness: 0.2"></a-torus>
+                    <!-- Charcoal Grey Pen (represented by geometric composition) -->
+                    <a-cylinder color="#36454F" height="0.8" radius="0.04" position="0 0.2 0"
+                        material="metalness: 0.5; roughness: 0.5"></a-cylinder>
+                    <a-cone color="#D4AF37" radius-bottom="0.04" radius-top="0" height="0.2" position="0 -0.3 0"
+                        material="metalness: 0.8; roughness: 0.2"></a-cone>
+                </a-entity>
+
+            </a-entity>
+        </a-entity>
+    </a-scene>
+</body>
+
+</html>

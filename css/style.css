@@ -1,0 +1,103 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  background-color: transparent;
+}
+
+/* UI Overlay Container */
+#ui-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none; /* Let touches pass through to the AR camera */
+  z-index: 999;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: 20px;
+  box-sizing: border-box;
+}
+
+#ui-container.hidden {
+  display: none;
+}
+
+/* Interactive Buttons Area */
+.buttons-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  pointer-events: auto; /* Buttons are clickable */
+  transform: translateX(120px) scale(0.5); /* Start outside and small */
+  opacity: 0;
+  transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.buttons-container.show {
+  transform: translateX(0) scale(1); /* Slide into view */
+  opacity: 1;
+}
+
+/* Glassmorphism Button Style */
+.glass-btn {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: rgba(54, 69, 79, 0.6); /* Charcoal Grey with transparency */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 26px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+
+/* Soft Gold & White styling for icons */
+.glass-btn i {
+  color: #FFFFFF;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+  transition: all 0.4s ease;
+  z-index: 2;
+}
+
+/* Shimmer effect inside button */
+.glass-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-25deg);
+  transition: all 0.6s ease;
+  z-index: 1;
+}
+
+/* Hover States (Glow Effect) */
+.glass-btn:hover::before {
+  left: 150%;
+}
+
+.glass-btn:hover {
+  transform: scale(1.15) translateY(-5px);
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.6); /* Soft Gold Glow */
+  border-color: rgba(212, 175, 55, 0.8);
+  background: rgba(54, 69, 79, 0.8);
+}
+
+.glass-btn:hover i {
+  color: #D4AF37; /* Soft Gold */
+  text-shadow: 0 0 15px rgba(212, 175, 55, 0.9);
+}
